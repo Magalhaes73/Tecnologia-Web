@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="corpo">
+      <fieldset>
+        <legend>Login</legend>
+
+        <label for="username">Username:</label>
+        <input type="text" id="username" /> <br />
+
+        <label for="senha">Password:</label>
+        <input type="password" id="senha" required /> <br />
+
+        <input type="checkbox" id="ver-senha" onclick="versenha()" /> Ver Senha
+        <br />
+        <span id="resultado"> </span>
+        <br />
+        <button onclick="resultado()" class="botao-logar">Logar</button>
+      </fieldset>
+    </div>
+
+    <script>
+      function versenha() {
+        const senha = document.querySelector("#senha");
+        senha.type === "text" ? (senha.type = "password") : (senha.type = "text");
+      }
+
+      function resultado() {
+        const senha = document.querySelector("#senha");
+        const username = document.querySelector("#username");
+        const conteudo = document.querySelector("#resultado");
+
+        if (username.value === "admin" && senha.value === "bcc1234") {
+          conteudo.textContent = "Bem Vindo Fabiano";
+          conteudo.className = "sucesso"; 
+        } else {
+          conteudo.textContent = "Username ou Password Incorreto";
+          conteudo.className = "erro";
+        }
+      }
+    </script>
+  </body>
+</html>

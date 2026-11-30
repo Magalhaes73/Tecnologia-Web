@@ -1,0 +1,50 @@
+:root{
+    --green: #16A34A;
+    --grey: #64748B;
+    --bluegrey: #1D283A;
+    --blue: #2563EB;
+    --darkgrey: #334155;
+    --black: #0F172A;
+}
+
+.calculadora{
+    background-color: #1e293b;
+    width: 300px;
+    margin: auto;
+    border-radius: 20px;
+    padding: 15px;
+}
+
+.tela{
+    background-color: #0F172A;
+    color: #fff;
+    text-align: right;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: xx-large;
+    margin-bottom: 20px;
+    min-height: 40px;
+    box-shadow: inset 0px 0px 5px #ccc;
+    overflow: hidden;
+}
+
+.teclado{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.teclado button{
+    background-color: #334155;
+    height: 60px;
+    color: #fff;
+    font-size: large;
+    border: 1px solid #334155;
+    border-radius: 10px;
+}
+
+.duplo{ grid-column: span 2;}
+
+.teclado .funcao{ background-color: #64748b;}
+.teclado .operacao{ background-color: #3167E9;}
+.teclado .igual{ background-color: #2EA14A;}

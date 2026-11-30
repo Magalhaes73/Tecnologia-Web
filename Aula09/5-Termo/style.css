@@ -1,0 +1,42 @@
+#resposta{
+    color:forestgreen;
+}
+
+.tentativa{
+    display: flex;
+    gap: 2px;
+    margin-bottom: 4px;
+}
+
+.letras{
+    text-align: center;
+    min-width: 20px;
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 5px;
+}
+
+.verde{ background-color: rgb(80, 175, 16); color: black;}
+.amarelo{ background-color: yellow; color: black;}
+.vermelho{ background-color: rgb(202, 44, 44); color: black;}
+
+.tentativa[hidden] { display: none; }
+
+#enviar{
+    font-size:medium;
+    cursor: pointer;
+}
+
+#tentativa{
+    height: 20px;
+    width: 195px;
+}
+
+#ver_resposta{
+    height: 25px;
+    cursor: pointer;
+}
+
+#resposta.sResposta{
+    color: rgb(202, 44, 44)
+}

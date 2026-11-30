@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Termooo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="corpo">
+      <fieldset class="jogo">
+        <legend>Termo</legend>
+
+        <span>Digite uma palavra de 5 Letras</span> <br>
+
+        <input type="text" id="tentativa" />
+        <button id="enviar" onclick="botao()">⌲</button>
+        <button id="ver_resposta" onclick="ver_resposta()">Ver Resposta</button>
+
+        <div hidden id="resposta">Resposta: </div>
+      </fieldset>
+
+      <br>
+
+      <fieldset>
+        <legend id="restam">Tentativas Restantes: 6/6</legend>
+        <div hidden id="num_tent">0</div>
+
+        <div hidden class="tentativa" id="tent1">
+            <span class="letras" id="t1l1"></span>
+            <span class="letras" id="t1l2"></span>
+            <span class="letras" id="t1l3"></span>
+            <span class="letras" id="t1l4"></span>
+            <span class="letras" id="t1l5"></span>
+        </div>
+        
+        <div hidden class="tentativa" id="tent2">
+            <span class="letras" id="t2l1"></span>
+            <span class="letras" id="t2l2"></span>
+            <span class="letras" id="t2l3"></span>
+            <span class="letras" id="t2l4"></span>
+            <span class="letras" id="t2l5"></span>
+        </div>
+        
+        <div hidden class="tentativa" id="tent3">
+            <span class="letras" id="t3l1"></span>
+            <span class="letras" id="t3l2"></span>
+            <span class="letras" id="t3l3"></span>
+            <span class="letras" id="t3l4"></span>
+            <span class="letras" id="t3l5"></span>
+        </div>
+        
+        <div hidden class="tentativa" id="tent4">
+            <span class="letras" id="t4l1"></span>
+            <span class="letras" id="t4l2"></span>
+            <span class="letras" id="t4l3"></span>
+            <span class="letras" id="t4l4"></span>
+            <span class="letras" id="t4l5"></span>
+        </div>
+        
+        <div hidden class="tentativa" id="tent5">
+            <span class="letras" id="t5l1"></span>
+            <span class="letras" id="t5l2"></span>
+            <span class="letras" id="t5l3"></span>
+            <span class="letras" id="t5l4"></span>
+            <span class="letras" id="t5l5"></span>
+        </div>
+        
+        <div hidden class="tentativa" id="tent6">
+            <span class="letras" id="t6l1"></span>
+            <span class="letras" id="t6l2"></span>
+            <span class="letras" id="t6l3"></span>
+            <span class="letras" id="t6l4"></span>
+            <span class="letras" id="t6l5"></span>
+        </div>
+        
+      </fieldset>
+    </div>
+
+    <script>
+      const resposta = document.querySelector("#resposta");
+      const num_tent = document.querySelector("#num_tent")
+      const restam = document.querySelector("#restam")
+      const tentativa = document.querySelector("#tentativa");
+      const enviar = document.querySelector("#enviar")
+      
+      const palavras = [
+        "Amora",
+        "Blusa",
+        "Canto",
+        "Dente",
+        "Festa",
+        "Garfo",
+        "Hotel",
+        "Jogar",
+        "Livro",
+        "Mundo",
+        "Nuvem",
+        "Ouvir",
+        "Pedra",
+        "Quase",
+        "Rosto",
+        "Sabor",
+        "Tempo",
+        "Urubu",
+        "Vento",
+        "Zebra",
+      ];
+
+        let indice = Math.floor(Math.random() * palavras.length);
+        const resultado = palavras[indice].toUpperCase();
+        resposta.textContent = "Resposta: " + resultado;
+
+      function botao(){
+        let chance = tentativa.value.toUpperCase();
+
+        if (chance.length !== 5) {
+            alert("Digite exatamente 5 letras!");
+            tentativa.focus()
+
+            return;
+        }
+
+        if(Number(num_tent.textContent) + Number(1) <= 6){
+            let tent_num = Number(num_tent.textContent) + Number(1)
+            num_tent.textContent = Number(num_tent.textContent) + Number(1)
+            if(tent_num<=6) restam.textContent = "Tentativas Restantes: " + (6-tent_num) +"/6"
+            let y = document.querySelector("#tent"+tent_num)
+            y.hidden = false;
+            //adicionar algm forma de tirar o hidden das tentativas
+            
+            const spans = document.querySelectorAll("#tent" + tent_num + " .letras");
+            const sobraram = {};
+
+            for (let i = 0; i < 5; i++) {
+                spans[i].textContent = chance[i];
+    
+                if (chance[i] === resultado[i]) {
+                    spans[i].classList.add("verde");
+                } else {
+                    sobraram[resultado[i]] = (sobraram[resultado[i]] || 0) + 1;
+                }
+            }
+    
+            for (let i = 0; i < 5; i++) {
+                if (chance[i] !== resultado[i]) {
+                    if (sobraram[chance[i]] > 0) {
+                        spans[i].classList.add("amarelo");
+                        sobraram[chance[i]]--;
+                    } else {
+                        spans[i].classList.add("vermelho");
+                    }
+                }
+            }
+
+            if (tent_num === 6 || chance === resultado) {
+                resposta.hidden = false;
+                tentativa.disabled = true;
+                enviar.disabled = true;
+                let verresposta = document.querySelector("#ver_resposta")
+                verresposta.disabled = true
+            }
+
+            tentativa.value = ""
+            tentativa.focus()
+        }
+    }
+
+    function ver_resposta(){
+        restam.textContent = "Tentativas Restantes: " + (6-6) +"/6"
+        num_tent.textContent = 6
+
+        resposta.textContent = "Sem Resposta para Trapaceiros. Proibido Enviar mais Respostas";
+        resposta.classList.add("sResposta")
+        resposta.hidden = false;
+        enviar.disabled = true;
+        tentativa.disabled = true;
+
+        let verresposta = document.querySelector("#ver_resposta")
+        verresposta.textContent = "Trapaceiro 🫵"
+
+    }
+
+    </script>
+  </body>
+</html>

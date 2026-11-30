@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Contexto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="corpo">
+        <span>Digite um Número de 1 a 100: <br></span>
+        <input type="text" id="intervalo"></input>
+        <button type="button" id="enviar" onclick="enviar()">⌲</button> <br>
+        <div hidden id="resposta">Resposta: </div>
+        <div hidden class="melhore" id="msg">Você acertou com X tentativas. Melhore!</div>
+
+        <br>
+        <span class="registro">
+            <div>Números Digitados: </div> <br>
+
+        </span>
+    </div>
+
+    <script>
+        const segredo = document.querySelector("#resposta")
+        const resposta = Math.floor(Math.random() * 100) + 1
+        segredo.textContent = "Resposta: " + resposta;
+        const tent = document.querySelector("#intervalo")
+        const msg = document.querySelector("#msg")
+        const registro = document.querySelector(".registro")
+        const btn = document.querySelector("#enviar")
+        
+        let count = 0;
+        
+        function enviar(){
+            if (Number.isNaN(tent.value) || tent.value > 100 || tent.value < 1) {
+                alert("Digite um número entre 1 e 100!");
+                return;
+            }
+            
+            count++
+            if(tent.value == resposta) {
+                registro.innerHTML += "<div>"+tent.value+" (parabéns, você adivinhou)</div>"
+                segredo.hidden = false
+                msg.textContent = count === 1 ? "Você acertou com "+count+" tentativa. Tu é o bichão mesmo ein doido!" : "Você acertou com "+count+" tentativas. Melhore!"
+                if(count === 1) msg.className="thebest"
+                msg.hidden = false
+                btn.disabled = true
+                tent.disabled = true
+            }
+            if(tent.value > resposta) {
+                registro.innerHTML += "<div>"+tent.value+" (este valor é muito grande)</div>"
+
+            }
+            if(tent.value < resposta) {
+                registro.innerHTML += "<div>"+tent.value+" (este valor é muito pequeno)</div>"
+
+            }
+            tent.value = ""
+            tent.focus()
+        }
+    </script>
+</body>
+</html>

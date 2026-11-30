@@ -1,0 +1,35 @@
+.corpo{
+    display: flex;
+    flex-wrap: wrap;
+    background-color: grey;
+    height: 80px;
+    min-width: 300px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    gap: 5px;
+}
+
+.corpo div {
+    width: 100%;
+    color: white;
+    padding-left: 15px;
+}
+
+#num1{
+    text-align: center;
+    height: 30%;
+    width: 65px;
+}
+
+#operacao{
+    text-align: center;
+    height: 37%;
+    width: 45px;
+}
+
+#num2{
+    text-align: center;
+    height: 30%;
+    width: 65px;
+}

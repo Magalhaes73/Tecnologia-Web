@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="miolo">
+      <label for="username">Usuário</label> <br />
+      <input type="text" id="username" /> <br />
+      <br />
+
+      <label for="senha">Senha</label> <br />
+      <input type="password" id="senha" /> <br />
+
+      <span id="info" style="color: red"> </span> <br />
+      <br />
+
+      <button onclick="logar()">Entrar</button>
+      <button onclick="versenha()" id="btn-senha">Ver Senha</button>
+    </div>
+
+    <script>
+      //ver_senha.addEventListener("click", verSenha); //clicar
+      //ver_senha.addEventListener("dblclick", verSenha); //2 cliques
+      //ver_senha.addEventListener("mouseenter", teste); //mouse em cima
+      //ver_senha.addEventListener("mouseleave", teste2); //mouse fora
+      //ver_senha.addEventListener("mousedown", teste); //enquanto está precionado o b. esquerdo
+      //ver_senha.addEventListener("mouseup", teste2); //enquanto está precionado o b. esquerdo
+      //ver_senha.addEventListener("keyup", teste); //enquanto está precionado uma tecla
+      //ver_senha.addEventListener("keydown", teste2); //enquanto uma tecla está solta
+
+      function versenha() {
+        const senha = document.querySelector("#senha");
+        const btn_senha = document.querySelector("#btn-senha");
+        if (senha.type === "text") {
+          btn_senha.textContent = "Ver Senha";
+          senha.type = "password";
+        } else {
+          btn_senha.textContent = "Ocultar Senha";
+          senha.type = "text";
+        }
+      }
+
+      function logar() {
+        //comparando com C, seria como um void, int, etc
+        const username = document.querySelector("#username");
+        const senha = document.querySelector("#senha");
+
+        const retorno = document.querySelector("#info");
+
+        if (username.value == "admin" && senha.value == "123") {
+          retorno.style.color = "green";
+          retorno.textContent = "Usuário Logado!";
+        } else {
+          retorno.style.color = "red";
+          retorno.textContent = "Usuário inválido!";
+        }
+      }
+    </script>
+  </body>
+</html>

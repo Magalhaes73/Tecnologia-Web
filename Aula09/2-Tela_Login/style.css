@@ -1,0 +1,17 @@
+*{ margin: 5px; padding: 0px;}
+
+.botao-logar{
+    cursor:pointer;
+}
+
+#ver-senha{
+    cursor:pointer;
+}
+
+.sucesso{
+    color: forestgreen;
+}
+
+.erro{
+    color: crimson;
+}
