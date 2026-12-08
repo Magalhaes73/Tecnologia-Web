@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Times Futebol</title>
+    <title>Campeões do Brasil</title>
     <style> /*CSS*/
         *{ padding: 0px; margin: 0px;}
-        #miolo{
-            padding: 0px; margin: 0px;
-            padding-left: 25px;
-            padding-right: 25px;
-            background-color: #F4F6FB;
+        body{
+            padding-left: 8%;
+            padding-right: 8%;
+            background-color: #f4f7ff;
         }
         #titulo{
             font-size: x-large;
@@ -22,7 +21,7 @@
             font-size: medium;
         }
         #quadradao{
-            min-width: 85%;
+            
             padding: 0px;
             border-radius: 10px;
             overflow: hidden;
@@ -42,7 +41,7 @@
             width: 100%;
         }
         th, td{
-            padding: 8px;
+            padding: 3px 8px;
         }
         td{
             text-align: center;
@@ -57,9 +56,17 @@
             background-color: #d3d3d3;
         }
         .cinza .total{
-            background-color: #E3E9F5;
+            background-color: #c9d0df;
         }
-        
+        .medalhista1{
+            border-left: 4px solid #D4A017;
+        }
+        .medalhista2{
+            border-left: 4px solid #A8A8A8;
+        }
+        .medalhista3{
+            border-left: 4px solid #B87333;
+        }
     </style>
 </head>
 <body>
@@ -92,11 +99,9 @@
     }
     
     function comparar(a, b){
-        // 1º critério: total de títulos
+
         if(calcularTotal(b) != calcularTotal(a)) return calcularTotal(b) - calcularTotal(a);
-        // empate: mais Libertadores primeiro
         if(b.titulos.libertadores != a.titulos.libertadores) return b.titulos.libertadores - a.titulos.libertadores;
-        // empate de novo: mais Brasileirões primeiro
         return b.titulos.brasileirao - a.titulos.brasileirao;
     }
 
@@ -110,10 +115,11 @@
     let pos = 1;
 
     dados.times.forEach(time => {
+        let medalhista = pos<=3 ? "medalhista"+pos : "" ;
         lista.innerHTML += `
             <tr class="${pos % 2 === 0 ? 'cinza' : ''}">
-                <td>${pos}</td>
-                <td class="clube"><img src="${time.emblema}" width="28"> ${time.nome}</td>
+                <td class="${medalhista}">${pos}</td>
+                <td class="clube"><img src="${time.emblema}" width="24"> <b> ${time.nome} </b> </td>
                 <td>${time.titulos.brasileirao}</td>
                 <td>${time.titulos.copaDoBrasil}</td>
                 <td>${time.titulos.libertadores}</td>
