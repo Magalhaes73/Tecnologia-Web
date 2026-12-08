@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Times Futebol</title>
+    <style> /*CSS*/
+        *{ padding: 0px; margin: 0px;}
+        #miolo{
+            padding: 0px; margin: 0px;
+            padding-left: 25px;
+            padding-right: 25px;
+            background-color: #F4F6FB;
+        }
+        #titulo{
+            font-size: x-large;
+        }
+        .cabecalho{
+            padding-top: 10px;
+            padding-left: 15px;
+            padding-bottom: 10px;
+            font-size: medium;
+        }
+        #quadradao{
+            min-width: 85%;
+            padding: 0px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .cinzento{
+            background-color: #1F2937;
+            color: white;
+        }
+        #rodape{
+            font-size: xx-small;
+        }
+        .total{
+            background-color: #EEF3FD;
+        }
+        table{
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td{
+            padding: 8px;
+        }
+        td{
+            text-align: center;
+        }
+        img{
+            vertical-align: middle;
+        }
+        .clube{
+            text-align: left;
+        }
+        .cinza{
+            background-color: #d3d3d3;
+        }
+        .cinza .total{
+            background-color: #E3E9F5;
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="miolo">
+        <h2 id="titulo"> <b> Os Maiores Campeões do Brasil </b> </h2> <br>
+        <fieldset id="quadradao">
+            <div class="cabecalho"> <b> Maiores Campeões do Brasil - até 2026 </b> </div>
+            <table class="tabela">
+                <thead>
+                    <tr class="cinzento">
+                        <th>Pos</th>
+                        <th>Clube</th>
+                        <th>BR</th>
+                        <th>CB</th>
+                        <th>LIB</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="lista"></tbody>
+            </table>
+
+        </fieldset>
+        <footer id="rodape"></footer>
+    </div>
+
+    <script> //JS
+
+    function calcularTotal(time){
+        return time.titulos.brasileirao + time.titulos.copaDoBrasil + time.titulos.libertadores;
+    }
+    
+    function comparar(a, b){
+        // 1º critério: total de títulos
+        if(calcularTotal(b) != calcularTotal(a)) return calcularTotal(b) - calcularTotal(a);
+        // empate: mais Libertadores primeiro
+        if(b.titulos.libertadores != a.titulos.libertadores) return b.titulos.libertadores - a.titulos.libertadores;
+        // empate de novo: mais Brasileirões primeiro
+        return b.titulos.brasileirao - a.titulos.brasileirao;
+    }
+
+   fetch("futebol.json")
+    .then(resp => resp.json())
+    .then(dados => {
+
+    dados.times.sort(comparar);
+
+    const lista = document.querySelector("#lista");
+    let pos = 1;
+
+    dados.times.forEach(time => {
+        lista.innerHTML += `
+            <tr class="${pos % 2 === 0 ? 'cinza' : ''}">
+                <td>${pos}</td>
+                <td class="clube"><img src="${time.emblema}" width="28"> ${time.nome}</td>
+                <td>${time.titulos.brasileirao}</td>
+                <td>${time.titulos.copaDoBrasil}</td>
+                <td>${time.titulos.libertadores}</td>
+                <td class="total"><b>${calcularTotal(time)}</b></td>
+            </tr>
+        `;
+        pos++;
+    });
+
+        const rodape = document.querySelector("#rodape");
+        rodape.innerHTML = `
+          <p>${dados.observacao}</p>
+        `;
+    })
+    .catch(erro => console.log("Deu ruim!!", erro));
+
+    </script>
+</body>
+</html>
