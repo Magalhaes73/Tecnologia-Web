@@ -100,7 +100,7 @@
 </head>
 <body>
     <header>
-        <div class="abrigo"><b>Abrigo Patas Amigas</b></div>
+        <div><b>Abrigo Patas Amigas</b></div>
         <div class="cidade">Paulo Afonso - BA</div>
     </header>
     <div id="cards">
@@ -115,12 +115,12 @@
             
             const cards = document.querySelector("#cards");
             const vacinado = animal.vacinado ? `<span class="tag Vacinado">Vacinado</span>` : "";
-            const adotado = animal.status == "Adotado" ? "adotado" : "";
-            const indisponivel = animal.status == "Adotado" ? "disabled" : "";
+            const adotado = animal.status === "Adotado" ? "adotado" : "";
+            const indisponivel = animal.status === "Adotado" ? "disabled" : "";
 
             cards.innerHTML += `
                 <div class="card ${adotado}">
-                    <img src="${animal.foto}" alt="Foto de ${animal.nome}">
+                    <img src="${animal.foto}" alt="">
                     <div class="info">
                         <h3>${animal.nome}</h3>
                         <p class="raca">${animal.tipo}: ${animal.raca}</p>
@@ -138,7 +138,10 @@
                 </div>
             `;
         });
-    });
+    })
+    
+    .catch(erro => console.log("Deu ruim!!", erro));
+
     </script>
 </body>
 </html>

@@ -112,13 +112,13 @@
     dados.times.sort(comparar);
 
     const lista = document.querySelector("#lista");
-    let pos = 1;
+    let i = 1;
 
     dados.times.forEach(time => {
-        let medalhista = pos<=3 ? "medalhista"+pos : "" ;
+        let medalhista = i<=3 ? "medalhista"+i : "" ;
         lista.innerHTML += `
-            <tr class="${pos % 2 === 0 ? 'cinza' : ''}">
-                <td class="${medalhista}">${pos}</td>
+            <tr class="${i % 2 === 0 ? 'cinza' : ''}">
+                <td class="${medalhista}">${i}</td>
                 <td class="clube"><img src="${time.emblema}" width="24"> <b> ${time.nome} </b> </td>
                 <td>${time.titulos.brasileirao}</td>
                 <td>${time.titulos.copaDoBrasil}</td>
@@ -126,7 +126,7 @@
                 <td class="total"><b>${calcularTotal(time)}</b></td>
             </tr>
         `;
-        pos++;
+        i++;
     });
 
         const rodape = document.querySelector("#rodape");
